@@ -47,7 +47,6 @@ label.f{display:block;font-weight:700;font-size:.9rem;margin:12px 0 4px}
 .empty{color:var(--mute);padding:20px 0;text-align:center}
 footer{text-align:center;color:var(--mute);font-size:.85rem;margin-top:36px;padding:0 16px}
 
-/* ===== Section Tentang Produk ===== */
 :root{--hl:#A50000;--frame:#ffd9a8}
 @media (prefers-color-scheme:dark){:root{--hl:#ff8a80;--frame:#5a3a2a}}
 .tentang{padding:44px 0 20px;overflow:hidden}
@@ -109,7 +108,6 @@ footer{text-align:center;color:var(--mute);font-size:.85rem;margin-top:36px;padd
     .tentang-grid{grid-template-columns:1fr 1fr;gap:56px}
 }
 
-/* ===== Toast ===== */
 .toast{
     position:fixed;
     bottom:84px;
@@ -126,11 +124,6 @@ footer{text-align:center;color:var(--mute);font-size:.85rem;margin-top:36px;padd
     text-align:center
 }
 
-/* ===== Foto produk ===== */
-/* PENGATURAN FOTO MENU — semua foto produk memakai satu ukuran bingkai.
-   Ganti --foto-menu-rasio untuk mengubah bentuknya:
-   1 / 1 = kotak, 4 / 3 = landscape, 3 / 4 = portrait.
-   --foto-menu-posisi mengatur bagian foto yang ditonjolkan saat dipotong. */
 :root{
     --foto-menu-rasio: 1 / 1;
     --foto-menu-posisi: center 10%;
@@ -142,7 +135,7 @@ footer{text-align:center;color:var(--mute);font-size:.85rem;margin-top:36px;padd
     display:block;
     width:100%;
     aspect-ratio:var(--foto-menu-rasio);
-    overflow:hidden; /* wajib: cegah foto mendorong tinggi kartu */
+    overflow:hidden;
     background:var(--foto-menu-latar)
 }
 .thumb img{
@@ -157,7 +150,6 @@ footer{text-align:center;color:var(--mute);font-size:.85rem;margin-top:36px;padd
     aspect-ratio:var(--foto-hero-rasio)
 }
 
-/* ===== Header dengan logo ===== */
 header{background:#fff;color:#7a625b;border-bottom:4px solid var(--orange);padding:18px 0}
 .head{display:flex;align-items:center;gap:16px}
 .logo{width:clamp(84px,22vw,130px);height:auto;flex:none}

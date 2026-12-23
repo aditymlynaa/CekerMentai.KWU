@@ -1,7 +1,6 @@
-/* ====== PENGATURAN TOKO — ubah di sini ====== */
-const NO_WA_PENJUAL = "6287824771620";           // nomor WA penjual (format 62, tanpa 0 / +)
+const NO_WA_PENJUAL = "6287824771620";
 const INFO_PO = "Batch terdekat: pengiriman Sabtu & Minggu. Kuota terbatas.";
-const TANGGAL_PO = ["Sabtu, 25 Okt 2026","Minggu, 26 Okt 2026","Sabtu, 1 Nov 2026"]; // batch PO
+const TANGGAL_PO = ["Sabtu, 25 Okt 2026","Minggu, 26 Okt 2026","Sabtu, 1 Nov 2026"];
 const LEVEL = ["Level 0 (Original)","Level 1 (Pedas Ringan)","Level 2 (Pedas Sedang)","Level 3 (Pedas)","Level 4 (Sangat Pedas)","Level 5 (Extra Mercon)"];
 const TOPPING = [
   {n:"Keju Mozzarella",h:5000},{n:"Telur Puyuh",h:4000},{n:"Bakso",h:4000},
@@ -14,9 +13,7 @@ const PRODUK = [
   {id:"p4",n:"Ceker Salted Egg",foto:"img/ceker-salted-egg.webp",h:10000,d:"Saus telur asin yang creamy, gurih, dengan daun jeruk harum."},
   {id:"p5",n:"Ceker Lada Hitam",foto:"img/ceker-lada-hitam.webp",h:10000,d:"Bumbu lada hitam yang pekat dan meresap, hangat di setiap gigitan."}
 ];
-/* ============================================ */
 
-// Rapikan nomor: boleh ditulis 0812..., +62812..., atau 62812...
 const noWA = n => { n = String(n).replace(/\D/g,""); if(n.startsWith("0")) n = "62"+n.slice(1); else if(n.startsWith("8")) n = "62"+n; return n; };
 const NOMOR_CONTOH = "6281234567890";
 
@@ -103,17 +100,14 @@ $("send").onclick = () => {
   p += `💰 *TOTAL:* ${rp(total())}\n\n👤 *DATA PEMESAN:*\n`;
   p += `- Nama: ${nama}\n- No. WA: ${hp}\n- Alamat: ${alamat}\n- Opsi Kirim: ${$("kirim").value}\n\n`;
   p += "Mohon info total ongkir & nomor rekening pembayaran. Terima kasih!";
-  // HP: api.whatsapp.com membuka aplikasi WA langsung ke chat penjual.
-  // Laptop/PC: web.whatsapp.com langsung masuk ke chat (tanpa halaman perantara wa.me).
   const nomor = noWA(NO_WA_PENJUAL), teks = encodeURIComponent(p);
   const mobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
   const url = mobile
     ? `https://api.whatsapp.com/send?phone=${nomor}&text=${teks}`
     : `https://web.whatsapp.com/send?phone=${nomor}&text=${teks}`;
   const w = window.open(url, "_blank");
-  if (!w) { window.location.href = url; return; } // popup diblokir: buka di tab ini, keranjang tetap aman
+  if (!w) { window.location.href = url; return; }
 
-  // Pesanan terkirim: kosongkan keranjang & form
   cart = []; save(); render();
   ["nama","wa","alamat"].forEach(id => $(id).value = "");
   $("cartM").classList.remove("open");
